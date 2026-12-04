@@ -1,4 +1,14 @@
-Aktien-Cockpit 4.9.5 – Wissensnavigation und Cache-Aktualisierung. Alle neun Dateien ins GitHub-Repository-Hauptverzeichnis hochladen. Vorher JSON-Backup sichern. Die Depot-Speicherschlüssel bleiben unverändert.
+# Aktien-Cockpit 4.9.8
 
-## 4.9.6
-Lebenszeitgewinn, Meilensteine, Watchlist-Notizen im Backup, Kapitalbereiche getauscht.
+Private, offline-capable Aktien-Cockpit. GitHub Pages deployment package with nine flat files.
+
+## Neu in 4.9.8
+- Watchlist als persönlicher Aktienradar statt Score-Ranking.
+- Pro Aktie ein frei beschreibbares Notizfeld; Inhalte werden lokal gespeichert und im JSON-Backup mitgeführt.
+- Status je Aktie: Engere Auswahl (dunkelgrün), Beobachten (blau), Neutral (grau).
+- Gekauft (orange) wird automatisch angezeigt, wenn eine offene Depotposition erkannt wird.
+- Filter nach Status und kompakte Anzeige von Aktienname und manuell gepflegtem aktuellem Kurs.
+- Bestehende allgemeine Notizen aus älteren Versionen bleiben erhalten und werden in einem eingeklappten Altbestand-Bereich angezeigt, sofern vorhanden.
+
+## Installation
+Alle neun Dateien in das GitHub-Pages-Hauptverzeichnis hochladen und vorhandene Dateien ersetzen. Vorher JSON-Backup exportieren.
