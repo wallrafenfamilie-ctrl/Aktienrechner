@@ -78,7 +78,7 @@ $('interpret').textContent=note+' Keine Kaufempfehlung.';renderCalc()}
 const MASTER_KEY='aktien-cockpit-master-4-8-5';
 function saveState(){
  try{
-  const payload={format:'aktien-cockpit',version:'4.9.8',savedAt:new Date().toISOString(),entries,capital:{bookings,actualTotal},trading:{positions,sales,settings},snapshots,watchNotes};
+  const payload={format:'aktien-cockpit',version:'4.9.9',savedAt:new Date().toISOString(),entries,capital:{bookings,actualTotal},trading:{positions,sales,settings},snapshots,watchNotes};
   if(!validEntries(payload.entries)||!validCapital(payload.capital)||!Array.isArray(positions)||!Array.isArray(sales)||!Array.isArray(snapshots)||!snapshots.every(validSnapshot))throw Error('Datenprüfung fehlgeschlagen');
   const json=JSON.stringify(payload);
   localStorage.setItem(MASTER_KEY,json);
@@ -114,27 +114,37 @@ function statusFor(entry,position){
  const id=['shortlist','observe','neutral'].includes(entry.watchStatus)?entry.watchStatus:'neutral';
  return watchStatuses.find(s=>s.id===id)||watchStatuses[2];
 }
-let watchFilter='all';
+const watchGroupOpen=new Set();
+const watchStockOpen=new Set();
 function renderWatch(){
  $('count').textContent=entries.length;
- const filters=[['all','Alle'],['shortlist','Engere Auswahl'],['observe','Beobachten'],['neutral','Neutral'],['bought','Gekauft']];
- const rows=entries.map(x=>({x,p:findPosition(x.data),s:statusFor(x,findPosition(x.data))}));
- const counts=Object.fromEntries(filters.map(([id])=>[id,id==='all'?rows.length:rows.filter(r=>r.s.id===id).length]));
- const visible=rows.filter(r=>watchFilter==='all'||r.s.id===watchFilter);
- $('watchItems').innerHTML=`<div class="watch-filters" role="group" aria-label="Watchlist nach Status filtern">${filters.map(([id,label])=>`<button type="button" data-watch-filter="${id}" class="${watchFilter===id?'active-filter':''}">${label} <span>${counts[id]}</span></button>`).join('')}</div>`+
- (visible.length?visible.map(({x,p,s})=>{
-  const d=x.data;
-  const statusOptions=watchStatuses.map(o=>`<option value="${o.id}" ${s.id===o.id?'selected':''}>${o.label}</option>`).join('');
-  return `<article class="watch-stock" data-watch-id="${esc(x.id)}" style="--status-color:${s.color}">
-   <div class="watch-stock-head"><div class="watch-stock-title"><strong>${esc(d.name||'Ohne Namen')}</strong><span class="watch-price">${d.price==null?'Kurs nicht hinterlegt':money(d.price)}</span></div>
-    <span class="watch-status" style="background:${s.color}">${s.label}</span></div>
-   <div class="watch-status-row"><label for="watch-status-${esc(x.id)}">Priorität</label><select id="watch-status-${esc(x.id)}" data-watch-status="${esc(x.id)}" ${p?'disabled title="Wird automatisch aus dem Depot übernommen"':''}>${statusOptions}</select>${p?'<span class="watch-bought-hint">Automatisch aus Depot</span>':''}</div>
-   <label class="watch-note-label" for="watch-note-${esc(x.id)}">Meine Notizen zu dieser Aktie</label>
-   <textarea id="watch-note-${esc(x.id)}" class="watch-note" data-watch-note="${esc(x.id)}" rows="4" placeholder="Widerstände, Unterstützungen, Bodenbildung, mögliche Einstiege …">${esc(x.watchNote||'')}</textarea>
-   <div class="watch-note-status" data-note-status="${esc(x.id)}">Notizen werden lokal gespeichert und im JSON-Backup gesichert.</div>
-   <div class="buttons watch-actions"><button type="button" data-edit="${esc(x.id)}">Analysieren / Bearbeiten</button><button type="button" data-buy="${esc(x.id)}">${p?'Nachkaufen':'Kaufen'}</button><button type="button" class="danger" data-delete="${esc(x.id)}">Entfernen</button></div>
-  </article>`;
- }).join(''):'<p class="hint">In dieser Kategorie sind derzeit keine Aktien.</p>');
+ const groups=[
+  {id:'bought',label:'Gekauft',color:'#d58a16'},
+  {id:'neutral',label:'Neutral',color:'#77808c'},
+  {id:'observe',label:'Beobachten',color:'#2563b8'},
+  {id:'shortlist',label:'Engere Auswahl',color:'#176b3a'}
+ ];
+ const rows=entries.map(x=>{const p=findPosition(x.data);return {x,p,s:statusFor(x,p)}});
+ $('watchItems').innerHTML=groups.map(g=>{
+  const members=rows.filter(r=>r.s.id===g.id);
+  return `<details class="watch-group" data-watch-group="${g.id}" ${watchGroupOpen.has(g.id)?'open':''} style="--status-color:${g.color}">
+   <summary><span class="watch-group-name"><i></i>${g.label}</span><span class="watch-group-count">${members.length} ${members.length===1?'Aktie':'Aktien'}</span></summary>
+   <div class="watch-group-body">${members.length?members.map(({x,p,s})=>{
+    const d=x.data;
+    const statusOptions=watchStatuses.map(o=>`<option value="${o.id}" ${s.id===o.id?'selected':''}>${o.label}</option>`).join('');
+    return `<details class="watch-stock" data-watch-id="${esc(x.id)}" ${watchStockOpen.has(x.id)?'open':''}>
+     <summary class="watch-stock-summary"><span class="watch-stock-name">${esc(d.name||'Ohne Namen')}</span><span class="watch-price">${d.price==null?'Kurs nicht hinterlegt':money(d.price)}</span><span class="watch-stock-chevron" aria-hidden="true">⌄</span></summary>
+     <div class="watch-stock-body">
+      <div class="watch-status-row"><label for="watch-status-${esc(x.id)}">Priorität</label><select id="watch-status-${esc(x.id)}" data-watch-status="${esc(x.id)}" ${p?'disabled title="Wird automatisch aus dem Depot übernommen"':''}>${statusOptions}</select>${p?'<span class="watch-bought-hint">Automatisch aus Depot</span>':''}</div>
+      <label class="watch-note-label" for="watch-note-${esc(x.id)}">Meine Notizen zu dieser Aktie</label>
+      <textarea id="watch-note-${esc(x.id)}" class="watch-note" data-watch-note="${esc(x.id)}" rows="4" placeholder="Widerstände, Unterstützungen, Bodenbildung, mögliche Einstiege …">${esc(x.watchNote||'')}</textarea>
+      <div class="watch-note-status" data-note-status="${esc(x.id)}">Notizen werden lokal gespeichert und im JSON-Backup gesichert.</div>
+      <div class="buttons watch-actions"><button type="button" data-edit="${esc(x.id)}">Analysieren / Bearbeiten</button><button type="button" data-buy="${esc(x.id)}">${p?'Nachkaufen':'Kaufen'}</button><button type="button" class="danger" data-delete="${esc(x.id)}">Entfernen</button></div>
+     </div>
+    </details>`;
+   }).join(''):'<p class="hint">Keine Aktien in dieser Kategorie.</p>'}</div>
+  </details>`;
+ }).join('');
  const legacy=$('legacyWatchNotes');
  if(legacy)legacy.hidden=!watchNotes.trim();
 }
@@ -195,7 +205,7 @@ $('bookings').innerHTML=bookings.length?[...bookings].sort((a,b)=>b.date.localeC
 
 function foldBookings(){const root=$('bookings');const rows=[...bookings].sort((a,b)=>b.date.localeCompare(a.date));const types={deposit:'Einzahlung',withdrawal:'Auszahlung',profit:'Gewinn/Verlust',interest:'Zinsen'};const years=[...new Set(rows.map(b=>b.date.slice(0,4)))];root.innerHTML=years.map((year,yi)=>{const months=[...new Set(rows.filter(b=>b.date.startsWith(year)).map(b=>b.date.slice(0,7)))];return `<details class="fold" ${yi===0?'open':''}><summary>${year} · ${rows.filter(b=>b.date.startsWith(year)).length} Buchungen</summary><div class="fold-body">${months.map((month,mi)=>{const list=rows.filter(b=>b.date.startsWith(month));const deposits=list.filter(b=>b.type==='deposit').reduce((n,b)=>n+b.amount,0);const gains=list.filter(b=>b.type==='profit').reduce((n,b)=>n+b.amount,0);return `<details class="fold" ${yi===0&&mi===0?'open':''}><summary>${month} · ${list.length} Buchungen <span class="muted">Einzahlungen ${money(deposits)} · Gewinne ${sign(gains)} €</span></summary><div class="fold-body">${list.map(b=>`<div class="item"><div><strong>${esc(b.date)} · ${types[b.type]}</strong><div class="${b.amount<0?'bad':'good'}">${sign(b.amount)} €</div><div class="muted">${esc(b.note||'')}</div></div><div class="buttons"><button data-book-edit="${esc(b.id)}">Bearbeiten</button><button class="danger" data-book-del="${esc(b.id)}">Löschen</button></div></div>`).join('')}</div></details>`}).join('')}</div></details>`}).join('')||'<p class="hint">Noch keine Buchungen.</p>'}
 function bookReset(){bookEdit=null;$('bookingType').value='deposit';$('bookingAmount').value='';$('bookingDate').value=new Date().toLocaleDateString('en-CA');$('bookingNote').value='';$('bookingSave').textContent='Buchung speichern'}
-function exportAll(){const data={format:'aktien-cockpit',version:'4.9.8',exportedAt:new Date().toISOString(),entries,capital:{bookings,actualTotal},trading:{positions,sales,settings},snapshots,watchNotes};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='aktien_cockpit_backup_'+new Date().toLocaleString('sv-SE',{hour12:false}).replace(' ','_').replaceAll(':','-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+function exportAll(){const data={format:'aktien-cockpit',version:'4.9.9',exportedAt:new Date().toISOString(),entries,capital:{bookings,actualTotal},trading:{positions,sales,settings},snapshots,watchNotes};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='aktien_cockpit_backup_'+new Date().toLocaleString('sv-SE',{hour12:false}).replace(' ','_').replaceAll(':','-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 function validEntries(a){return Array.isArray(a)&&a.length<=10000&&a.every(x=>x&&typeof x.id==='string'&&x.id.length<200&&x.data&&typeof x.data==='object'&&!Array.isArray(x.data))}
 function validCapital(c){return c&&Array.isArray(c.bookings)&&c.bookings.length<=50000&&c.bookings.every(b=>b&&typeof b.id==='string'&&['deposit','withdrawal','profit','interest'].includes(b.type)&&typeof b.amount==='number'&&Number.isFinite(b.amount)&&typeof b.date==='string')&&(c.actualTotal==null||typeof c.actualTotal==='number'&&Number.isFinite(c.actualTotal))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -208,9 +218,13 @@ $('clearBtn').onclick=reset;
 $('saveBtn').onclick=()=>{const d=get();if(!d.name){alert('Bitte Aktiennamen eingeben.');return}const updated=new Date().toLocaleString('de-DE');
 if(editId){const e=entries.find(x=>x.id===editId);if(e){e.data=d;e.updated=updated}}else{const duplicate=entries.find(x=>(d.isin&&normId(x.data.isin)===normId(d.isin))||(d.wkn&&normId(x.data.wkn)===normId(d.wkn)));if(duplicate){alert('Diese ISIN/WKN ist bereits in der Watchlist. Bitte den vorhandenen Eintrag bearbeiten.');return}editId=crypto.randomUUID();entries.push({id:editId,data:d,updated,watchStatus:'neutral',watchNote:''})}
 if(saveState()){$('saveBtn').textContent='Änderungen speichern';$('saveStatus').textContent='✓ Lokal gespeichert';renderWatch()}};
+$('watchItems').addEventListener('toggle',e=>{
+ const group=e.target.closest('details[data-watch-group]');
+ if(group){if(group.open)watchGroupOpen.add(group.dataset.watchGroup);else watchGroupOpen.delete(group.dataset.watchGroup);return}
+ const stock=e.target.closest('details[data-watch-id]');
+ if(stock){if(stock.open)watchStockOpen.add(stock.dataset.watchId);else watchStockOpen.delete(stock.dataset.watchId)}
+},true);
 $('watchItems').addEventListener('click',e=>{
- const filter=e.target.closest('[data-watch-filter]');
- if(filter){watchFilter=filter.dataset.watchFilter;renderWatch();return}
  const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]'),buy=e.target.closest('[data-buy]');
  if(buy){const x=entries.find(x=>x.id===buy.dataset.buy);if(x){const p=findPosition(x.data);openBuy(p?p.name:x.data.name,p?.id||null);$('tPrice').value=x.data.buyPrice||x.data.price||'';tab('bought')}}
  if(edit){const x=entries.find(x=>x.id===edit.dataset.edit);if(!x)return;editId=x.id;set(x.data);$('saveBtn').textContent='Änderungen speichern';tab('analyze');scrollTo(0,0)}
@@ -218,7 +232,7 @@ $('watchItems').addEventListener('click',e=>{
 });
 $('watchItems').addEventListener('change',e=>{
  const status=e.target.closest('[data-watch-status]');
- if(status){const x=entries.find(x=>x.id===status.dataset.watchStatus);if(!x)return;x.watchStatus=['shortlist','observe','neutral'].includes(status.value)?status.value:'neutral';if(saveState())renderWatch()}
+ if(status){const x=entries.find(x=>x.id===status.dataset.watchStatus);if(!x)return;watchStockOpen.add(x.id);x.watchStatus=['shortlist','observe','neutral'].includes(status.value)?status.value:'neutral';watchGroupOpen.add(x.watchStatus);if(saveState())renderWatch()}
  const note=e.target.closest('[data-watch-note]');
  if(note){const x=entries.find(x=>x.id===note.dataset.watchNote);if(!x)return;x.watchNote=note.value;if(saveState()){const hint=document.querySelector(`[data-note-status="${note.dataset.watchNote}"]`);if(hint)hint.textContent='✓ Gespeichert · im JSON-Backup enthalten'}}
 });
