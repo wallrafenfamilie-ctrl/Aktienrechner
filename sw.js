@@ -1,5 +1,5 @@
-const CACHE='aktien-cockpit-shell-4-9-10-steuerkorrektur';
-const SHELL=['./','./index.html','./app.js?v=4910','./wissen.js?v=4910','./wissen-data.js?v=4910','./manifest.json','./icon-192.png','./icon-512.png',];
+const CACHE='aktien-cockpit-shell-4-9-11-cash-challenge-korrektur';
+const SHELL=['./','./index.html','./app.js?v=4911','./wissen.js?v=4911','./wissen-data.js?v=4911','./manifest.json','./icon-192.png','./icon-512.png',];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(SHELL.filter(u=>!u.includes('wissen-bilder/')));await Promise.all(SHELL.filter(u=>u.includes('wissen-bilder/')).map(async u=>{try{await c.add(u)}catch(e){/* images absent on server: app shell remains installable */}}));}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('aktien-cockpit-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

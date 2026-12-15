@@ -1,4 +1,4 @@
-# Aktien-Cockpit 4.9.10
+# Aktien-Cockpit 4.9.11
 
 ## Steuerkorrektur als neue Kapitalbuchung
 - Neue Buchungsart **Steuerkorrektur** zusätzlich zu Einzahlung, Auszahlung, Gewinn/Verlust und Zinsen.
@@ -13,3 +13,6 @@ Vor dem Update ein JSON-Backup exportieren. Alle neun Dateien in das GitHub-Page
 
 ## Technische Hinweise
 Die lokale Speicherkennung bleibt unverändert, damit vorhandene Daten übernommen werden.
+
+
+4.9.11: Cash-Abgleich als separate Buchungsart (nur freies Cash; kein Gewinn, keine Einzahlung und keine ETF-Challenge-Wirkung). Steuerkorrektur zählt vollständig einmalig zum freien Cash und zum ETF-Challenge-Ergebnis; normale Zinsen bleiben ausgeschlossen.
