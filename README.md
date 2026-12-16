@@ -1,18 +1,21 @@
-# Aktien-Cockpit 5.0.0
+# Aktien-Cockpit 5.1.0 – Interactive Cockpit
 
-## Steuerkorrektur als neue Kapitalbuchung
-- Neue Buchungsart **Steuerkorrektur** zusätzlich zu Einzahlung, Auszahlung, Gewinn/Verlust und Zinsen.
-- Steuerkorrekturen erhöhen das rechnerisch verfügbare Cash und das Gesamtkapital.
-- Steuerkorrekturen zählen als Ergebnis zur ETF-Challenge und verringern das noch offene Jahresziel.
-- Steuerkorrekturen werden nicht als eigene Einzahlung erfasst.
-- Normale Zinszahlungen erhöhen weiterhin das Cash, bleiben aber ausdrücklich von der ETF-Challenge ausgeschlossen.
-- Bereits erfasste Buchungen und bestehende Daten bleiben erhalten; die JSON-Importprüfung akzeptiert nun auch Steuerkorrekturen.
+## Neu in 5.1
+- Budget und Stückzahl sind im Kaufrechner und im Watchlist-Rechner automatisch gekoppelt. Die zuletzt geänderte Größe gibt die Berechnungsart vor. Bei Budgetberechnung werden ganze Stücke inklusive Kaufgebühr gekauft; Restbudget wird angezeigt. Stückzahlen lassen sich bei Bedarf auch exakt eingeben.
+- Kursziele 3, 5, 8, 10, 12, 15, 18 und 20 %, individuelles Kursziel, Wunsch-Nettogewinn, Stop und Trailing, Chance/Risiko. Schieberegler und direkte Zahleneingabe; Ergebnisse aktualisieren sich sofort.
+- Unter Gekauft: Kursziele & Nettogewinne direkt mit offenem Bestand und anteiligen Kaufgebühren. Kein Wechsel in die Watchlist nötig.
+- Meine Aktienhistorie mit bisherigen Käufen und Nettoverkäufen, auch über getrennte Positionen hinweg, sofern Wertpapierkennungen bzw. Namen eindeutig sind.
+- Gesamt-Break-even je Aktie im Bereich Erfolg: bisheriges realisiertes Nettoergebnis mit offenen Kaufkosten verbinden, Wunsch-Gesamtgewinn wählen. Auto-Auswahl aus offenen Positionen oder manuelle Eingabe. Nicht zugeordnete Steuerkorrekturen werden nicht einzelnen Aktien zugerechnet.
+- Erklärungen zu den Handelsstrategien, Schieber im Nachkauf-Simulator, Live-Vorschau bei Stop- und Gewinnplanung.
+- CSV-Verkaufsprüfung erkennt negative Stückzahlen im Export und verlangt eine passende Wertpapieridentität. Käufe werden weiterhin nicht einzeln abgeglichen.
 
-## Update
-Vor dem Update ein JSON-Backup exportieren. Alle neun Dateien in das GitHub-Pages-Hauptverzeichnis hochladen und vorhandene Dateien ersetzen. Danach die App vollständig schließen und erneut öffnen, damit der neue Service-Worker geladen wird.
+Die neuen Rechner sind Simulationen und ändern keine Buchungen. Zukünftige Steuern sind Schätzungen; im neuen Rechner kann alternativ ohne weitere Steuer gerechnet werden. Nicht automatisch berücksichtigt sind Verlusttöpfe, Freibeträge und Spread. Ausführungskurse sind nicht garantiert.
 
-## Technische Hinweise
-Die lokale Speicherkennung bleibt unverändert, damit vorhandene Daten übernommen werden.
+## Update auf GitHub Pages
+1. In der bisherigen App zuerst ein aktuelles JSON-Backup exportieren.
+2. ZIP entpacken und alle neun Dateien im vorhandenen GitHub-Pages-Hauptverzeichnis ersetzen. Den Repository-Pfad nicht ändern.
+3. GitHub Pages veröffentlichen lassen, App komplett schließen, erneut öffnen und gegebenenfalls aktualisieren.
+4. Im Kopf muss 5.1.0 stehen. Die lokale Speicherkennung bleibt unverändert; Daten werden auf demselben Browser/Origin weiter genutzt. Backup nur importieren, falls Daten fehlen.
 
-
-5.0.0: Cash-Abgleich als separate Buchungsart (nur freies Cash; kein Gewinn, keine Einzahlung und keine ETF-Challenge-Wirkung). Steuerkorrektur zählt vollständig einmalig zum freien Cash und zum ETF-Challenge-Ergebnis; normale Zinsen bleiben ausgeschlossen.
+## Unverändert
+Steuerkorrekturen erhöhen das rechnerisch verfügbare Cash und zählen vollständig zur ETF-Challenge; normale Zinszahlungen bleiben von der Challenge ausgeschlossen. Ein- und Auszahlungen, Verkäufe und bestehende Backups behalten ihre bisherige Logik. Keine persönlichen Daten im Paket. Keine Cloud-Synchronisierung.
