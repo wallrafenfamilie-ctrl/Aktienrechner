@@ -1,11 +1,22 @@
-# Aktien-Cockpit 5.5.0 – Interactive Cockpit
+# Aktien-Cockpit 5.5.2 – Interactive Cockpit
 
-## Neu in 5.5 – Startdashboard
-- Die App startet mit einer eigenen Seite **Start**. Vermögen, Cash, Aktienwert, Eigenkapital, realisierte Gewinne, offene Investitionen und normale Zinsen auf einen Blick. Ein heute gespeicherter Depotstand hat Vorrang; ältere Stände werden nur bei fehlender vollständiger Marktwertschätzung als ausdrücklich datierter Stand angezeigt. Manuell erfasste Kurse sind keine Livekurse. Unvollständige Aktienwerte werden als Teilwert gekennzeichnet.
+## Neu in 5.5.2 – Unrealisierte Entwicklung der gehaltenen Aktien
+- Neue Dashboard-Kachel „Meine gehaltenen Aktien“: offener Einstand einschließlich anteiliger Kaufgebühren, gespeicherter TR-Portfoliowert ohne Cash, unrealisierter Gewinn/Verlust in Euro und Prozent. Grün bei Plus, Rot bei Minus, Grau bei neutralem oder fehlendem Ergebnis. Mögliche Verkaufsgebühren und Steuern sind nicht abgezogen.
+- Neue Depotstände speichern den Einstand automatisch mit dem Depotwert. Nachträgliche Käufe/Verkäufe ändern die gespeicherte Momentaufnahme nicht; zum Aktualisieren den neuen TR-Portfoliowert wie gewohnt speichern. Die offene Kaufkostenberechnung entspricht Gekauft, auch bei Bruchstücken und Teilverkäufen.
+- Für ältere Depotstände ohne Einstand wird der Tagesend-Einstand aus Kauf-Lots und FIFO-Verkaufszuordnungen rekonstruiert, sofern die Bestände rechnerisch aufgehen. Diese Anzeige wird als rekonstruiert gekennzeichnet; die Reihenfolge innerhalb desselben Tages ist historisch nicht bekannt. Ist keine sichere Rekonstruktion möglich, bleibt das Ergebnis offen. Alte Stände werden nicht überschrieben; der nächste neu gespeicherte Stand hat einen eingefrorenen Einstand. Im Depotverlauf zeigt der ausgewählte Stichtag dieselbe Auswertung.
+- Realisierte Gewinne, Cash, Nettoeinzahlungen und ETF-Challenge bleiben unabhängig und unverändert. Keine zusätzlichen Eingabefelder oder Änderungen an bestehenden Speicherkennungen/Backupformaten nötig.
+
+## Bereits in 5.5.1 – Depotstand als Vermögensbasis
+- Start und Depot verwenden ausschließlich den jüngsten gespeicherten Depotstand (Aktienwert, Cash und Nettokapital desselben Stichtags). Auch wenn neuere Watchlist-Kurse vorhanden sind, werden daraus keine Vermögenswerte oder Gewinne mehr geschätzt. Ohne gespeicherten Stand bleibt die Bewertung offen.
+- Heutiges rechnerisches Cash bleibt separat sichtbar, wenn der gespeicherte Stand älter ist oder abweicht. Aktuell investierte Kaufkosten kommen ausschließlich aus offenen Käufen unter Gekauft, nicht aus Watchlist-Kursen. Die ETF-Challenge berechnet sich unverändert.
+- Für neue Depotstände muss der tatsächliche Portfoliowert ohne Cash eingetragen werden. Die App füllt keine alten Kurse oder Depotwerte automatisch ein. Bestehende Stände werden nicht rückwirkend verändert; alte Stände werden als gespeichert bezeichnet, da ihre Quelle historisch nicht dokumentiert ist.
+
+## Bereits in 5.5 – Startdashboard
+- Die App startet mit einer eigenen Seite **Start**. Vermögen, Cash, Aktienwert, Eigenkapital, realisierte Gewinne, offene Investitionen und normale Zinsen auf einen Blick. Die Vermögensbewertung basiert seit 5.5.1 auf dem zuletzt gespeicherten Stichtag.
 - ETF-Challenge mit Jahresendziel, Fortschritt, offenem Gewinn/Überschuss, Vergleich zum heutigen Datum, Kosten und Vorschau. Die beiden Berechnungsmodelle lassen sich auch direkt auf Start umschalten und bleiben in der Detailansicht synchron.
 - Interaktive Vergleichskurve auf Start mit Gewinn-/Kapitalansicht, Jahresfilter, Stichtag und farblich passenden Linien-Schaltern. Gespeicherte Depotwerte sind optional einblendbar.
 - Depotverteilung nach offenem Einstand, Handelskennzahlen des laufenden Jahres sowie Watchlist-Kategorien. Antippen führt zu den entsprechenden Detailbereichen bzw. öffnet die gewünschte Watchlist-Gruppe. Schnellzugriff auf Depotstand, Buchungen, Kosten, Backup und Einstellungen.
-- Keine neue Dateneingabe erforderlich. Alle Anzeigezahlen verwenden die bisherigen Rechenfunktionen; Cash, Challenge-Logik, Backups und bestehende Detailansichten bleiben unverändert.
+- Keine neue Dateneingabe erforderlich. Alle Anzeigezahlen verwenden die bisherigen Rechenfunktionen; Cash, Challenge-Logik und Backups bleiben unverändert.
 
 ## Bereits in 5.4 – Diagramme und geplante Zusatzkosten
 - ETF-Challenge: interaktives Liniendiagramm für eigenes Vergleichskapital, theoretischen ETF-Wert, Nettoeinzahlungen und optional tatsächlich gespeicherte Depotstände. Umschaltbar auf kumulative Gewinndarstellung, Jahresfilter, einzeln farblich markierte Linien ein-/ausblendbar und antippbare Stichtage. Es werden keine zukünftigen tatsächlichen Gewinne oder historischen Depotwerte erfunden. Depotwerte sind nur an tatsächlich gespeicherten Stichtagen verfügbar; der eigene Challenge-Vergleichswert ist kein Marktwert.
@@ -38,7 +49,7 @@ Die neuen Rechner sind Simulationen und ändern keine Buchungen. Zukünftige Ste
 1. In der bisherigen App zuerst ein aktuelles JSON-Backup exportieren.
 2. ZIP entpacken und alle neun Dateien im vorhandenen GitHub-Pages-Hauptverzeichnis ersetzen. Den Repository-Pfad nicht ändern.
 3. GitHub Pages veröffentlichen lassen, App komplett schließen, erneut öffnen und gegebenenfalls aktualisieren.
-4. Im Kopf muss 5.5.0 stehen. Die lokale Speicherkennung bleibt unverändert; Daten werden auf demselben Browser/Origin weiter genutzt. Backup nur importieren, falls Daten fehlen.
+4. Im Kopf muss 5.5.2 stehen. Die lokale Speicherkennung bleibt unverändert; Daten werden auf demselben Browser/Origin weiter genutzt. Backup nur importieren, falls Daten fehlen.
 
 ## Unverändert
 Steuerkorrekturen erhöhen das rechnerisch verfügbare Cash und zählen vollständig zur ETF-Challenge; normale Zinszahlungen bleiben von der Challenge ausgeschlossen. Ein- und Auszahlungen, Verkäufe und bestehende Backups behalten ihre bisherige Logik. Keine persönlichen Daten im Paket. Keine Cloud-Synchronisierung.
