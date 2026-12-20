@@ -1,6 +1,19 @@
-# Aktien-Cockpit 5.3.0 – Interactive Cockpit
+# Aktien-Cockpit 5.5.0 – Interactive Cockpit
 
-## Neu in 5.3 – ETF-Vergleich mit Zinseszins
+## Neu in 5.5 – Startdashboard
+- Die App startet mit einer eigenen Seite **Start**. Vermögen, Cash, Aktienwert, Eigenkapital, realisierte Gewinne, offene Investitionen und normale Zinsen auf einen Blick. Ein heute gespeicherter Depotstand hat Vorrang; ältere Stände werden nur bei fehlender vollständiger Marktwertschätzung als ausdrücklich datierter Stand angezeigt. Manuell erfasste Kurse sind keine Livekurse. Unvollständige Aktienwerte werden als Teilwert gekennzeichnet.
+- ETF-Challenge mit Jahresendziel, Fortschritt, offenem Gewinn/Überschuss, Vergleich zum heutigen Datum, Kosten und Vorschau. Die beiden Berechnungsmodelle lassen sich auch direkt auf Start umschalten und bleiben in der Detailansicht synchron.
+- Interaktive Vergleichskurve auf Start mit Gewinn-/Kapitalansicht, Jahresfilter, Stichtag und farblich passenden Linien-Schaltern. Gespeicherte Depotwerte sind optional einblendbar.
+- Depotverteilung nach offenem Einstand, Handelskennzahlen des laufenden Jahres sowie Watchlist-Kategorien. Antippen führt zu den entsprechenden Detailbereichen bzw. öffnet die gewünschte Watchlist-Gruppe. Schnellzugriff auf Depotstand, Buchungen, Kosten, Backup und Einstellungen.
+- Keine neue Dateneingabe erforderlich. Alle Anzeigezahlen verwenden die bisherigen Rechenfunktionen; Cash, Challenge-Logik, Backups und bestehende Detailansichten bleiben unverändert.
+
+## Bereits in 5.4 – Diagramme und geplante Zusatzkosten
+- ETF-Challenge: interaktives Liniendiagramm für eigenes Vergleichskapital, theoretischen ETF-Wert, Nettoeinzahlungen und optional tatsächlich gespeicherte Depotstände. Umschaltbar auf kumulative Gewinndarstellung, Jahresfilter, einzeln farblich markierte Linien ein-/ausblendbar und antippbare Stichtage. Es werden keine zukünftigen tatsächlichen Gewinne oder historischen Depotwerte erfunden. Depotwerte sind nur an tatsächlich gespeicherten Stichtagen verfügbar; der eigene Challenge-Vergleichswert ist kein Marktwert.
+- Jahresdiagramm: Jahresziel inkl. sämtlicher geplanter Kosten gegen tatsächlich erfasste Nettogewinne. Zukünftige Ziele werden als Vorschau gekennzeichnet, tatsächliche Ergebnisse nicht vorgetäuscht.
+- Zusatzkosten können mit zukünftigen Daten (bis 2100) gespeichert, bearbeitet und gelöscht werden. Sie zählen sofort zum Jahresendziel des jeweiligen Jahres, aber erst am gebuchten Datum zum Vergleich bis heute. Künftige Nettoeinzahlungen werden weiterhin nicht erfunden. Die Vorschau erstreckt sich bis zum letzten geplanten Jahr (bzw. mindestens bis zum nächsten Jahr). Kosten, Cash, Überträge und Jahresrenditen bleiben getrennt; die theoretische ETF-Wertentwicklung ändert sich durch Zusatzkosten nicht.
+- Alle Daten und Speicherkennungen aus 5.3 bleiben erhalten.
+
+## Bereits in 5.3 – ETF-Vergleich mit Zinseszins
 - Theoretisches ETF-Vergleichsdepot mit standardmäßig 7,5 % jährlicher Zielrendite (gewählter Langfrist-Richtwert, angelehnt an MSCI ACWI IMI in EUR: 7,56 % annualisiert seit Ende 1998, Stand 30.10.2026). Kein tatsächlicher ETF-Kursverlauf und keine garantierte Rendite. Vergleich vor persönlichen Steuern; eigene Challenge-Gewinne bleiben nach erfassten Steuern und Gebühren.
 - Beide Reiter bleiben: **taggenau** (Standard) verwendet geometrische taggenaue Rendite ab tatsächlicher Einzahlung; **ganzjährig** behandelt alle bekannten Nettoeinzahlungen des jeweiligen Jahres fiktiv als bereits am 1. Januar verfügbar. Daher ist das zweite Modell ausdrücklich kein realistischer Einzahlungszeitpunkt-Vergleich.
 - ETF-Vergleichskapital des Folgejahres = vorheriger theoretischer ETF-Wert inkl. Modellgewinnen. Nicht die tatsächlichen Handelsergebnisse bestimmen die Vergleichsbasis. Rendite für Teiljahre: (1 + Jahresrendite)^(Tage / Tage im Kalenderjahr) − 1. Einzahlungsdatum zählt mit; Schaltjahre werden korrekt berücksichtigt. Jahreserträge werden auf Cent gerundet, dann fortgeführt. Nur externe Ein- und Auszahlungen verändern die Vergleichseinlagen. Falls eine Entnahme den theoretisch verfügbaren Wert übersteigt, wird der ungedeckte Betrag negativ fortgeführt und erzielt bis zur Deckung keine positive Rendite.
@@ -25,7 +38,7 @@ Die neuen Rechner sind Simulationen und ändern keine Buchungen. Zukünftige Ste
 1. In der bisherigen App zuerst ein aktuelles JSON-Backup exportieren.
 2. ZIP entpacken und alle neun Dateien im vorhandenen GitHub-Pages-Hauptverzeichnis ersetzen. Den Repository-Pfad nicht ändern.
 3. GitHub Pages veröffentlichen lassen, App komplett schließen, erneut öffnen und gegebenenfalls aktualisieren.
-4. Im Kopf muss 5.3.0 stehen. Die lokale Speicherkennung bleibt unverändert; Daten werden auf demselben Browser/Origin weiter genutzt. Backup nur importieren, falls Daten fehlen.
+4. Im Kopf muss 5.5.0 stehen. Die lokale Speicherkennung bleibt unverändert; Daten werden auf demselben Browser/Origin weiter genutzt. Backup nur importieren, falls Daten fehlen.
 
 ## Unverändert
 Steuerkorrekturen erhöhen das rechnerisch verfügbare Cash und zählen vollständig zur ETF-Challenge; normale Zinszahlungen bleiben von der Challenge ausgeschlossen. Ein- und Auszahlungen, Verkäufe und bestehende Backups behalten ihre bisherige Logik. Keine persönlichen Daten im Paket. Keine Cloud-Synchronisierung.
